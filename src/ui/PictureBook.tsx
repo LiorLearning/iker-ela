@@ -19,18 +19,15 @@ export function PictureBook({ title, author, pages, onBack }: Props): JSX.Elemen
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [pagesWithImages, setPagesWithImages] = useState<PictureBookPage[]>(() => {
     const staticImageMap: Record<number, string> = {
-      1: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_161012.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      2: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_161116.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      3: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_161216.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      4: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_161358.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      5: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_161546.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      6: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_162220.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      7: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_162353.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      8: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_162425.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      9: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_162551.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      10: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_162928.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      11: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_163018.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
-      12: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser4%252F20250820_163159.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN'
+      1: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser%252F20250903_193456.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
+      2: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser%252F20250819_161458.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
+      3: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser%252F20250819_161131.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
+      4: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser%252F20250819_161722.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
+      5: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser%252F20250902_155734.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
+      6: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser%252F20250903_200831.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
+      7: 'https://tutor.mathkraft.org/api/proxy?url=https://d1ptidrpttdm41.cloudfront.net/testuser/20250903_200637.png',
+      8: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser%252F20250902_161310.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN',
+      9: 'https://tutor.mathkraft.org/_next/image?url=%2Fapi%2Fproxy%3Furl%3Dhttps%253A%252F%252Fd1ptidrpttdm41.cloudfront.net%252Ftestuser%252F20250903_200340.png&w=3840&q=75&dpl=dpl_2uGXzhZZsLneniBZtsxr7PEabQXN'
     };
     return pages.map(p => (staticImageMap[p.pageNumber] ? { ...p, imageUrl: staticImageMap[p.pageNumber] } : p));
   });
@@ -52,51 +49,90 @@ export function PictureBook({ title, author, pages, onBack }: Props): JSX.Elemen
   }, [currentAudio]);
 
   const generateAndPlayAudio = useCallback(async (text: string, forcePlay: boolean = false) => {
-    if ((!readToMeEnabled && !forcePlay) || isGeneratingAudio || !text.trim()) return;
+    console.log('🎵 generateAndPlayAudio called:', { text: text.substring(0, 50) + '...', forcePlay, readToMeEnabled, isGeneratingAudio });
+    
+    if ((!readToMeEnabled && !forcePlay) || isGeneratingAudio || !text.trim()) {
+      console.log('🎵 Skipping audio generation:', { readToMeEnabled, forcePlay, isGeneratingAudio, hasText: !!text.trim() });
+      return;
+    }
 
     // Always stop current audio before starting new one
     stopCurrentAudio();
     setIsGeneratingAudio(true);
+    console.log('🎵 Starting audio generation...');
 
     try {
-      const response = await fetch('/api/text-to-speech', {
+      console.log('🎵 Calling text-to-speech API...');
+      
+      // For development, let's try calling ElevenLabs API directly from the frontend
+      const ELEVENLABS_API_KEY = 'sk_1a6bcf8d37c8601d5aa6b0feb8bf6686f4b67784d98b1faa';
+      const voice_id = 'EiNlNiXeDU1pqqOPrYMO'; // John Doe voice
+      
+      const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice_id}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Accept': 'audio/mpeg',
+          'Content-Type': 'application/json',
+          'xi-api-key': ELEVENLABS_API_KEY
+        },
         body: JSON.stringify({ 
           text: text.trim(),
-          voice_id: 'cgSgspJ2msm6clMCkdW9', // Jessica voice - good for children's stories
-          speed: 0.9 // Slightly slower for story reading
+          model_id: 'eleven_turbo_v2_5',
+          voice_settings: {
+            stability: 0.6,
+            similarity_boost: 0.75,
+            style: 0.3,
+            use_speaker_boost: true
+          }
         })
       });
 
-      if (!response.ok) throw new Error('Failed to generate audio');
+      console.log('🎵 API Response status:', response.status);
       
-      const data = await response.json();
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('🎵 API Error:', response.status, errorText);
+        throw new Error(`Failed to generate audio: ${response.status} ${errorText}`);
+      }
       
-      const audio = new Audio(data.audioUrl);
+      // Get the audio data as blob and create object URL
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      console.log('🎵 Audio blob received:', { size: audioBlob.size, type: audioBlob.type });
+      
+      const audio = new Audio(audioUrl);
       audio.onended = () => {
+        console.log('🎵 Audio ended');
         setIsPlaying(false);
         setCurrentAudio(null);
       };
-      audio.onplay = () => setIsPlaying(true);
-      audio.onpause = () => setIsPlaying(false);
-      audio.onerror = () => {
+      audio.onplay = () => {
+        console.log('🎵 Audio started playing');
+        setIsPlaying(true);
+      };
+      audio.onpause = () => {
+        console.log('🎵 Audio paused');
+        setIsPlaying(false);
+      };
+      audio.onerror = (e) => {
+        console.error('🎵 Audio playback error:', e);
         setIsPlaying(false);
         setCurrentAudio(null);
-        console.error('Audio playback error');
       };
       
       setCurrentAudio(audio);
       
       // Only play if readToMe is still enabled (or forced)
       if (readToMeEnabled || forcePlay) {
+        console.log('🎵 Attempting to play audio...');
         await audio.play();
       }
     } catch (error) {
-      console.error('Error generating audio:', error);
+      console.error('🎵 Error generating audio:', error);
       setIsPlaying(false);
       setCurrentAudio(null);
     } finally {
+      console.log('🎵 Audio generation finished');
       setIsGeneratingAudio(false);
     }
   }, [readToMeEnabled, isGeneratingAudio, stopCurrentAudio]);
@@ -181,7 +217,7 @@ export function PictureBook({ title, author, pages, onBack }: Props): JSX.Elemen
         position: 'relative',
         zIndex: 10
       }}>
-        <button
+        {/* <button
           onClick={onBack}
           style={{
             background: 'linear-gradient(135deg, #7a68c5 0%, #6a59b5 100%)',
@@ -206,19 +242,23 @@ export function PictureBook({ title, author, pages, onBack }: Props): JSX.Elemen
           }}
         >
           ← Back to Library
-        </button>
+        </button> */}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
           {/* Read to Me Toggle */}
           <button
             onClick={() => {
+              console.log('🎵 Read to Me button clicked!', { currentEnabled: readToMeEnabled, hasText: !!currentPageData?.text });
               const newEnabled = !readToMeEnabled;
               setReadToMeEnabled(newEnabled);
+              console.log('🎵 Setting readToMeEnabled to:', newEnabled);
               
               if (newEnabled && currentPageData?.text) {
+                console.log('🎵 Starting audio for current page:', currentPageData.text.substring(0, 50) + '...');
                 // Start reading current page when enabled (force play even before state updates)
                 setTimeout(() => generateAndPlayAudio(currentPageData.text, true), 100);
               } else if (!newEnabled) {
+                console.log('🎵 Stopping current audio');
                 // Stop reading when disabled
                 stopCurrentAudio();
               }

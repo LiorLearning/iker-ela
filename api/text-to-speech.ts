@@ -25,7 +25,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Validate speed parameter
     const normalizedSpeed = Math.max(0.25, Math.min(4.0, Number(speed) || 1.0)) // Clamp between 0.25x and 4.0x
 
+    console.log('🔑 Checking API key...', { hasKey: !!process.env.ELEVENLABS_API_KEY, keyLength: process.env.ELEVENLABS_API_KEY?.length });
+    
     if (!process.env.ELEVENLABS_API_KEY) {
+      console.error('🔑 ElevenLabs API key not found in environment variables');
       return res.status(500).json({ error: 'ElevenLabs API key not configured' })
     }
 
@@ -47,6 +50,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       body: JSON.stringify(body)
     })
 
+    console.log('🎵 Making ElevenLabs API call...', { voice_id, textLength: sanitized.length, speed: normalizedSpeed });
+    
     // First attempt with provided/default voice
     let response = await callEleven(voice_id, {
       text: sanitized,
@@ -69,6 +74,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         }
       })
     })
+    
+    console.log('🎵 ElevenLabs response status:', response.status);
 
     // If it fails, try minimal payload (some accounts/models reject extra fields)
     if (!response.ok) {

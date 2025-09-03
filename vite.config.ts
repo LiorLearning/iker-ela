@@ -5,15 +5,11 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: true,
-    // Run Vite on its default dev port and proxy API calls to Vercel dev (3000)
     port: 5173,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-        secure: false,
-      },
-    },
+  },
+  define: {
+    'process.env.ELEVENLABS_API_KEY': JSON.stringify(process.env.ELEVENLABS_API_KEY || 'sk_1a6bcf8d37c8601d5aa6b0feb8bf6686f4b67784d98b1faa'),
+    'process.env.OPENAI_API_KEY': JSON.stringify(process.env.OPENAI_API_KEY),
   },
 });
 

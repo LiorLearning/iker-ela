@@ -14,8 +14,8 @@ export function App(): JSX.Element {
   const ENABLE_CHAT_PANEL = false; // Set to true to enable chat panel
   
   // Landing page state
-  const [showLandingPage, setShowLandingPage] = useState(true);
-  const [selectedStoryId, setSelectedStoryId] = useState<string | null>(null);
+  const [showLandingPage, setShowLandingPage] = useState(false);
+  const [selectedStoryId, setSelectedStoryId] = useState<string | null>('stella-tiny-frog');
   const [storyMode, setStoryMode] = useState<'adventure' | 'picture-book'>('picture-book');
   const [currentWorld, setCurrentWorld] = useState<'asher' | 'connor'>('asher');
 
@@ -190,80 +190,56 @@ export function App(): JSX.Element {
     {
       id: 'page-1',
       pageNumber: 1,
-      text: 'In a quiet forest full of mist and magic, lived a girl named Stella. She wore ragged clothes and had only one friend—a tiny frog in a mossy leaf poncho.',
-      imageUrl: undefined
+      text: 'Yellowstone—a land of wonders.\n\nDeep in Yellowstone Park, a super old egg is waking up.\nNow the geysers go boom every 30 seconds—and something dragon-y is coming! 🐉💥',
+      imageUrl: '/story-images/reese-page1.png'
     },
     {
       id: 'page-2',
       pageNumber: 2,
-      text: 'One morning, the frog hopped away into the trees. Stella followed, calling out—but he was gone.',
-      imageUrl: undefined
+      text: 'Reese, a 10-year-old Hero with black hair and a red cloak, wore buffalo-dragon armor of green and brown. He stared at the erupting geyser. He is here to save the yellowstone along with his mate Oli\n\nHe says, "Oli, the Geyser Egg\'s unstable. We need to act now."',
+      imageUrl: '/story-images/reese-page2.png'
     },
     {
       id: 'page-3',
       pageNumber: 3,
-      text: 'Just then, a glowing lantern floated down from the sky. Inside was a shimmering map… pointing the way to her lost friend.',
-      imageUrl: undefined
+      text: 'WIDE massive open field with forests. Buffalo-dragons roam.\nHalf-dragon, half-buffalo—scaly tails, sharp teeth, horns, and flapping wings.\n\n"Creatures born of Yellowstone\'s animals… fused with ancient dragon energy."',
+      imageUrl: '/story-images/reese-page3.png'
     },
     {
       id: 'page-4',
       pageNumber: 4,
-      text: 'Stella set off on the path. She spotted a chicken guarding some shiny eggs. She tried to catch them with a net, but they vanished with a puff!',
-      imageUrl: undefined
+      text: 'A mischievous force awakens. They steal crystals... and leave cryptic warnings\n\nYou\'ll never find the last crystal, Reese!\n\nBut Reese Says\n"Let them come. We\'re just getting started."',
+      imageUrl: '/story-images/reese-page4.png'
     },
     {
       id: 'page-5',
       pageNumber: 5,
-      text: 'In the nest, she found only a wiggly bug. She sighed, ate it, and declared, "No more eggs for me!"',
-      imageUrl: undefined
+      text: 'As Reese gets Ready, A new powerful Villain is awaiting him. The ground hissed with steam. Mischief was bubbling beneath Yellowstone\n\nGremlins are here to mischief.\n\nTo catch a Gremlin, you need stealth, sparkle—and sometimes chicken dancing',
+      imageUrl: '/story-images/reese-page1.png'
     },
     {
       id: 'page-6',
       pageNumber: 6,
-      text: 'Suddenly, a single egg appeared in the nest. Stella gently returned it to the chicken, who clucked happily and danced away.',
-      imageUrl: undefined
+      text: 'The gremlin challenge: Oh Reese, you think you\'re very smart and you can trap me with your nets?\n\n"Drop that net only if you can spell these right—\nTiger, Music, Canyon!"\n\nTake a deep breath, Reese. 🧠💥 REESE SPELLS - TIGER, MUSIC, CANYON',
+      imageUrl: '/story-images/reese-page6.png'
     },
     {
       id: 'page-7',
       pageNumber: 7,
-      text: 'High above, a jet zoomed through the sky. A woman in fancy clothes tossed something out—Stella gasped!',
-      imageUrl: undefined
+      text: 'The Gremlin squeals and claps its tiny hands,\n"Well, slap my socks and dip me in mustard! You spelled them all right!" 🧦✨\n\nWHUMP! The net drops perfectly—GOTCHA! 🎯\n\n"Okay, okay!" the Gremlin giggles. "You got skills, Red Cloak. Respect. I\'ll trade info for a crystal…"\n\n"YOU ARE A SPELLMASTER REESE"',
+      imageUrl: '/story-images/reese-page7.png'
     },
     {
       id: 'page-8',
       pageNumber: 8,
-      text: 'It was a tiny brown dog! Stella raced forward and caught him just in time. "You\'re safe," she whispered.',
-      imageUrl: undefined
+      text: 'A huge buffalo dragon sleeps with a glowing crystal beneath its claws. Deep in the stone valley, the first crystal waited beneath dragon dreams\n\n"Spell 3 long \'O\' words to awaken my light: COAST, SHADOW, EXPLODE."\n\nREESE DOES IT, YET AGAIN!',
+      imageUrl: '/story-images/reese-page3.png'
     },
     {
       id: 'page-9',
       pageNumber: 9,
-      text: 'She named him Robber. He wagged his tail and trotted beside her, brave and proud.',
-      imageUrl: undefined
-    },
-    {
-      id: 'page-10',
-      pageNumber: 10,
-      text: 'As they walked deeper into the forest, something blinked at them from the grass... A second frog—smaller than a pebble—peeked out and gave a tiny croak.',
-      imageUrl: undefined
-    },
-    {
-      id: 'page-11',
-      pageNumber: 11,
-      text: 'Stella scooped him up gently. "You\'re coming with us too," she smiled. Now she had Robber... and two frog friends.',
-      imageUrl: undefined
-    },
-    {
-      id: 'page-12',
-      pageNumber: 12,
-      text: 'The glowing map shimmered again—revealing a new path. With her animal friends by her side, Stella took a deep breath... and stepped into the unknown.',
-      imageUrl: undefined
-    },
-    {
-      id: 'page-13',
-      pageNumber: 13,
-      text: 'Chapter 2\n\n to be continued',
-      imageUrl: undefined
+      text: 'BUT WAIT\n\nThe crystal rises, glowing bright. Greeno appears, free.\n"Not bad, Red Cloak… Ready for the NEXT challenge?"\n\n"One crystal claimed. More tricks await. Greeno\'s just getting started..."',
+      imageUrl: '/story-images/reese-page3.png'
     }
   ], []);
 
@@ -344,8 +320,8 @@ export function App(): JSX.Element {
   if (selectedStoryId === 'stella-tiny-frog' && storyMode === 'picture-book') {
     return (
       <PictureBook
-        title="Stella and the Tiny Frog"
-        author="by Irene, 2nd grade"
+        title="Reese and the Geyser Egg of Yellowstone"
+        author="by Reese, 10 Year Old"
         pages={stellaStoryPages}
         onBack={handleBackToLibrary}
       />
@@ -417,7 +393,7 @@ export function App(): JSX.Element {
         {/* Main column */}
         <div style={{ position: 'relative' }}>
           {/* Back to Library button */}
-          <button
+          {/* <button
             onClick={handleBackToLibrary}
             style={{
               position: 'absolute',
@@ -443,7 +419,7 @@ export function App(): JSX.Element {
             }}
           >
             📚 Back to Library
-          </button>
+          </button> */}
           
           {/* Toggle chat arrow */}
           {ENABLE_CHAT_PANEL && (
